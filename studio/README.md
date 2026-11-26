@@ -38,6 +38,17 @@ Run tests:
 node --test studio/test/*.test.mjs
 ```
 
+## Screenshots
+
+### AI & PM Tool Radar (2024 → 2026)
+![AI and PM Tool Radar](screenshots/tool-radar.png)
+
+### Ask & Search (with YouTube Timestamp Deep Links)
+![Ask and Search](screenshots/ask-and-search.png)
+
+### Episode Recommender
+![Episode Recommender](screenshots/episode-recommender.png)
+
 ## Attribution
 
 All transcript content belongs to **The Growth Podcast with Aakash Gupta** ([news.aakashg.com](https://www.news.aakashg.com)) and the speakers who said it, used under the terms of [`LICENSE`](../LICENSE). Transcripts are machine-made; verify quotes against the linked YouTube timestamps before publishing.

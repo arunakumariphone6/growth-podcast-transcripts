@@ -29,7 +29,7 @@ I built **Growth Pod Studio**, a local web app + CLI that turns the entire [`gro
 #### Try it locally
 
 ```bash
-git clone https://github.com/<your-username>/growth-podcast-transcripts
+git clone https://github.com/arunakumariphone6/growth-podcast-transcripts
 cd growth-podcast-transcripts
 node studio/server.mjs
 # -> http://127.0.0.1:4173
