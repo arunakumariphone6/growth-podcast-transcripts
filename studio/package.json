@@ -1,0 +1,12 @@
+{
+  "name": "growth-pod-studio",
+  "version": "1.0.0",
+  "description": "Local search engine, AI tool radar (2024-2026), episode recommender, framework library, and interview flashcard studio built on The Growth Podcast transcripts.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "cli": "node cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

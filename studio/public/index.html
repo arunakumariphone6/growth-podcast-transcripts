@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growth Pod Studio — The Growth Podcast Explorer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">GP</div>
+        <div>
+          <h1>Growth Pod Studio</h1>
+          <p class="subtitle">Local intelligence engine built on <a href="https://www.news.aakashg.com" target="_blank" rel="noreferrer">The Growth Podcast with Aakash Gupta</a></p>
+        </div>
+      </div>
+      <div id="hero-stats" class="stats-strip">
+        <span class="stat-pill">Loading archive…</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Studio Sections">
+      <button class="tab active" data-tab="search">Ask &amp; Search</button>
+      <button class="tab" data-tab="tools">Tool Radar (2024→2026)</button>
+      <button class="tab" data-tab="recommend">Episode Recommender</button>
+      <button class="tab" data-tab="frameworks">Frameworks &amp; Debates</button>
+      <button class="tab" data-tab="practice">Interview Cards &amp; Quiz</button>
+      <button class="tab" data-tab="atlas">Episode Atlas &amp; Audit</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SEARCH -->
+    <section id="tab-search" class="panel active">
+      <div class="card search-hero">
+        <h2>Ask 150+ Product &amp; AI Leaders</h2>
+        <p class="muted">BM25 search across 24,391 turns (sponsor reads stripped by default). Every quote links straight to the exact YouTube second.</p>
+        <form id="search-form" class="search-bar">
+          <input id="search-input" type="search" placeholder='Try: "how should I price AI" or "north star metric" or evals' autocomplete="off" />
+          <select id="search-year">
+            <option value="">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+          <input id="search-guest" type="text" placeholder="Filter guest…" />
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+        <div class="filter-row">
+          <label class="checkbox-label"><input type="checkbox" id="search-include-host" /> Include host (Aakash)</label>
+          <label class="checkbox-label"><input type="checkbox" id="search-include-sponsors" /> Include sponsor reads</label>
+          <div class="chips" id="search-chips">
+            <button type="button" class="chip" data-q="how should I price AI">Price AI features</button>
+            <button type="button" class="chip" data-q="product sense interview red flag">Interview red flags</button>
+            <button type="button" class="chip" data-q="evals Claude Code agents">AI evals &amp; agents</button>
+            <button type="button" class="chip" data-q="positioning homepage category">Positioning &amp; homepage</button>
+            <button type="button" class="chip" data-q="PLG activation onboarding">PLG activation</button>
+          </div>
+        </div>
+      </div>
+      <div id="search-results" class="results-list"></div>
+    </section>
+
+    <!-- TAB 2: TOOL RADAR -->
+    <section id="tab-tools" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>AI &amp; PM Tool Radar (2024 → 2025 → 2026)</h2>
+            <p class="muted">Share of non-sponsor episodes mentioning each tool per year (normalized for 37 eps in 2024, 79 in 2025, 50 in 2026). Click any tool to read timestamped guest quotes.</p>
+          </div>
+          <select id="tool-category-filter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="radar-layout">
+          <div id="tools-table" class="tools-list"></div>
+          <aside id="tool-detail" class="tool-detail card-inset">
+            <p class="muted">Select a tool on the left to inspect guest quotes and YouTube timestamps.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RECOMMENDER -->
+    <section id="tab-recommend" class="panel">
+      <div class="card">
+        <h2>Which Episode Should I Watch?</h2>
+        <p class="muted">Describe your product problem or pick a track below. Ranks episodes by guest depth and surfaces the top 3 jump-in timestamps.</p>
+        <form id="recommend-form" class="search-bar">
+          <input id="recommend-input" type="search" placeholder="e.g., Launching an AI agent product and deciding between usage pricing vs seats" />
+          <select id="recommend-year">
+            <option value="">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+          <button type="submit" class="btn-primary">Recommend</button>
+        </form>
+        <div class="chips" id="recommend-chips">
+          <button type="button" class="chip" data-q="AI evals observability traces agents">AI Evals &amp; Agents</button>
+          <button type="button" class="chip" data-q="SaaS AI pricing monetization packaging">Pricing &amp; Packaging</button>
+          <button type="button" class="chip" data-q="PM job search resume interview hiring manager">PM Job Search &amp; Interviews</button>
+          <button type="button" class="chip" data-q="positioning B2B homepage messaging category">Positioning &amp; GTM</button>
+          <button type="button" class="chip" data-q="product strategy roadmap north star metric">Product Strategy</button>
+          <button type="button" class="chip" data-q="Claude Code Cursor vibe coding prototyping PM">AI Prototyping for PMs</button>
+        </div>
+      </div>
+      <div id="recommend-results" class="results-list"></div>
+    </section>
+
+    <!-- TAB 4: FRAMEWORKS & DEBATES -->
+    <section id="tab-frameworks" class="panel">
+      <div class="split-grid">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Framework &amp; Mental Model Library</h2>
+              <p class="muted">Concrete playbooks, rules of thumb, and mental models taught by guests.</p>
+            </div>
+          </div>
+          <div class="search-bar compact">
+            <input id="fw-query" type="search" placeholder="Filter frameworks…" />
+            <select id="fw-domain">
+              <option value="">All Domains</option>
+              <option value="Pricing & Monetization">Pricing &amp; Monetization</option>
+              <option value="Positioning & GTM">Positioning &amp; GTM</option>
+              <option value="Growth & PLG">Growth &amp; PLG</option>
+              <option value="AI Agents & Evals">AI Agents &amp; Evals</option>
+              <option value="Product Strategy">Product Strategy</option>
+              <option value="Hiring & Interviews">Hiring &amp; Interviews</option>
+              <option value="Discovery & Research">Discovery &amp; Research</option>
+            </select>
+          </div>
+          <div id="frameworks-list" class="results-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Guest Debate Explorer</h2>
+          <p class="muted">Compare opposing or complementary takes across different episodes.</p>
+          <div class="search-bar compact">
+            <select id="debate-select"></select>
+            <input id="debate-custom" type="search" placeholder="Or enter custom topic…" />
+            <button id="debate-go" type="button" class="btn-secondary">Compare</button>
+          </div>
+          <div id="debate-view"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FLASHCARDS & QUIZ -->
+    <section id="tab-practice" class="panel">
+      <div class="split-grid">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>PM Interview Flashcards</h2>
+              <p class="muted">Grounded in real hiring manager &amp; recruiter quotes from the show.</p>
+            </div>
+            <div class="pager">
+              <button id="fc-prev" class="btn-secondary" type="button">← Prev</button>
+              <span id="fc-counter" class="muted">1 / 1</span>
+              <button id="fc-next" class="btn-secondary" type="button">Next →</button>
+            </div>
+          </div>
+          <div id="flashcard-stage" class="flashcard"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Quote Quiz: Who Said It?</h2>
+              <p class="muted">Test your Growth Podcast intuition on verified <code>substack</code> quotes.</p>
+            </div>
+            <div class="score-pill" id="quiz-score">Score: 0 / 0</div>
+          </div>
+          <div id="quiz-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ATLAS & AUDIT -->
+    <section id="tab-atlas" class="panel">
+      <div class="card" id="audit-panel">
+        <h2>Repository Review &amp; Data Quality Audit</h2>
+        <p class="muted">Live automated inspection of <code>index.json</code> and all 166 markdown files in <code>episodes/</code>.</p>
+        <div id="audit-summary" class="audit-grid"></div>
+        <div id="audit-issues" class="audit-list"></div>
+      </div>
+
+      <div class="card" style="margin-top: 1.25rem;">
+        <div class="section-head">
+          <div>
+            <h2>Episode Atlas (166 Episodes)</h2>
+            <p class="muted">Browse every episode or click one to inspect its sponsor-cleaned transcript.</p>
+          </div>
+          <div class="search-bar compact">
+            <input id="atlas-search" type="search" placeholder="Filter title or guest…" />
+            <select id="atlas-year">
+              <option value="">All Years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <select id="atlas-confidence">
+              <option value="">All Speaker Maps</option>
+              <option value="substack">substack (verified)</option>
+              <option value="inferred">inferred</option>
+              <option value="none">none (captions)</option>
+            </select>
+          </div>
+        </div>
+        <div class="atlas-layout">
+          <div id="atlas-list" class="atlas-list"></div>
+          <div id="episode-reader" class="card-inset episode-reader">
+            <p class="muted">Click any episode to read its transcript with YouTube deep links.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Built on <a href="https://github.com/aakashg/growth-podcast-transcripts" target="_blank" rel="noreferrer">growth-podcast-transcripts</a>.
+      Transcripts &copy; Aakash Gupta — <a href="https://www.news.aakashg.com" target="_blank" rel="noreferrer">The Growth Podcast with Aakash Gupta (news.aakashg.com)</a>.
+      Machine-made transcripts may contain ASR typos; verify quotes via the linked YouTube timestamps.
+    </p>
+  </footer>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
